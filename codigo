@@ -1,0 +1,15 @@
+funcao = input('Função: ')
+
+el_funcao = []
+
+def e_operador(e):
+    operadores = ['+','-','']
+
+for e in funcao:
+    if e != " ":
+        el_funcao.append(e)
+
+for e in el_funcao:
+    if 
+
+print(el_funcao)
