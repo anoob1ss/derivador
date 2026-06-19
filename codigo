@@ -1,15 +1,58 @@
+import unicodedata
+
 funcao = input('Função: ')
 
 el_funcao = []
 
 def e_operador(e):
-    operadores = ['+','-','']
+    operadores = ['+','-','*','**','/','^','.','×','÷','(',')']
+    if e in operadores:
+    	return True
+    
+def e_variavel(e):
+	if e.isalpha():
+		return True
+		
+paresCV = {}
+paresEV = {}
 
 for e in funcao:
     if e != " ":
         el_funcao.append(e)
 
-for e in el_funcao:
-    if 
+for i, e in enumerate(el_funcao):
+    
+    if e.isalpha():
+    	indice = i-1
+    	algarismos = []
+    	potencia = []
+    	
+    	while indice >= 0 and el_funcao[indice].isnumeric():
+    		algarismos.append(el_funcao[indice])
+    		indice -= 1
+    		
+    	numero = ' '.join(algarismos).strip()
+    	paresCV.update({e:numero})
+    	print(numero)
+    	print(e)
+    	
+    	if i != len(el_funcao)-1:
+	    	indice = i+1
+	    	
+	    	while e_operador(el_funcao[indice]) == False and i != len(el_funcao)-1:
+	    		potencia.append(el_funcao[indice])
+	    		indice += 1
+	    		
+	    	if not potencia:
+	    		expoente = 1
+	    		paresEV.update({e:expoente})
+	    		
+	    	else:		
+		    	expoente = ' '.join(potencia).strip()
+		    	ecpoente = unicodedata.numeric(expoente)
+		    	paresEV.update({e:expoente})
+		    	print(expoente)
 
 print(el_funcao)
+print(paresCV)
+print(paresEV)
